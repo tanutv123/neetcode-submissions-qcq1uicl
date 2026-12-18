@@ -1,0 +1,19 @@
+class Solution:
+    def isNStraightHand(self, hand: List[int], groupSize: int) -> bool:
+        if len(hand) % groupSize:
+            return False
+        
+        count = Counter(hand)
+        minH = list(count.keys())
+        heapq.heapify(minH)
+        while minH:
+            first = minH[0]
+            for i in range(first, groupSize + first):
+                if not count[i]:
+                    return False
+                
+                count[i] -= 1
+                if not count[i]:
+                    if i == minH[0]:
+                        heapq.heappop(minH)
+        return True
